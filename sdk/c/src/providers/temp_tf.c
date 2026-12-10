@@ -10,6 +10,13 @@
 #include <stdlib.h>
 #include <string.h>
 
+/* MSVC 无 POSIX strcasecmp（Windows 下 LNK2019 链接失败） */
+#ifdef _WIN32
+#define strcasecmp _stricmp
+#else
+#include <strings.h>
+#endif
+
 #define TTF_BASE "https://temp.tf/api"
 
 static const char *ttf_headers[] = {"Accept: application/json", NULL};

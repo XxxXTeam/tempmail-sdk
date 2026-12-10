@@ -213,6 +213,11 @@ jobs:
     name: 发布 npm 包
     runs-on: ubuntu-latest
     needs: [verify-npm, release-meta]
+    # npm Trusted Publishing（OIDC）：无需 NPM_TOKEN，由 npm 侧校验 GitHub 工作流身份，
+    # 从根上避免 npm 令牌过期导致的频繁轮换（要求 Node >= 22.14.0 且 npm >= 11.5.1）
+    permissions:
+      id-token: write
+      contents: read
     defaults:
       run:
         working-directory: sdk/npm
@@ -223,8 +228,10 @@ jobs:
       - name: 设置 Node.js 环境
         uses: actions/setup-node@v7
         with:
-          node-version: '20'
+          node-version: '24'
           registry-url: 'https://registry.npmjs.org'
+          # 发布构建不使用缓存（npm 官方建议，防止缓存投递污染发布产物）
+          package-manager-cache: false
       
       - name: 获取版本号
         id: version
@@ -247,8 +254,6 @@ jobs:
             npm publish --access public
           fi
         continue-on-error: true
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
   publish-github-packages:
     name: 发布到 GitHub Packages
     runs-on: ubuntu-latest
@@ -499,8 +504,8 @@ jobs:
           distribution: 'temurin'
           cache: 'maven'
           server-id: central
-          server-username: MAVEN_USERNAME
-          server-password: MAVEN_PASSWORD
+          server-username-env-var: MAVEN_USERNAME
+          server-password-env-var: MAVEN_PASSWORD
 
       - name: 获取版本号
         id: version
