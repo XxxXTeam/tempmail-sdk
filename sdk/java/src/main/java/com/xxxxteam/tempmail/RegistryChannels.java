@@ -1,6 +1,8 @@
 package com.xxxxteam.tempmail;
 
 import com.xxxxteam.tempmail.providers.Anonbox;
+import com.xxxxteam.tempmail.providers.Anonibox;
+import com.xxxxteam.tempmail.providers.Burnermailbox;
 import com.xxxxteam.tempmail.providers.DummyInbox;
 import com.xxxxteam.tempmail.providers.PlainlyKit;
 import com.xxxxteam.tempmail.providers.MailboxTemp;
@@ -142,9 +144,19 @@ import com.xxxxteam.tempmail.providers.TempMailGg;
 import com.xxxxteam.tempmail.providers.Tmpkit;
 import com.xxxxteam.tempmail.providers.Internxt;
 import com.xxxxteam.tempmail.providers.GeneratorEmail;
+import com.xxxxteam.tempmail.providers.Yelmail;
+import com.xxxxteam.tempmail.providers.AgentTempMail;
+import com.xxxxteam.tempmail.providers.Zoromail;
+import com.xxxxteam.tempmail.providers.ImailUsCc;
+import com.xxxxteam.tempmail.providers.TempmailAi;
+import com.xxxxteam.tempmail.providers.TempmailNow;
+import com.xxxxteam.tempmail.providers.Stopmailing;
+import com.xxxxteam.tempmail.providers.Meowmail;
+import com.xxxxteam.tempmail.providers.Mohmal;
+import com.xxxxteam.tempmail.providers.TxenDe;
 
 /**
- * 全部 316 个渠道的注册入口（严格按 baseline 顺序）。
+ * 全部 328 个渠道的注册入口（严格按 baseline 顺序）。
  *
  * <p>Java 无 C# 的 ModuleInitializer，由 {@link Registry} 的静态初始化块调用 {@link #init()}
  * 完成注册，{@code TempMail.listChannels()} 输出顺序与 .baseline_channels.txt 逐行一致。
@@ -2061,5 +2073,128 @@ final class RegistryChannels {
                 "tempmails.cc",
                 o -> TempmailsCc.generateAtDomain("alviongroup-cloud", "alviongroup.cloud"),
                 (e, t) -> TempmailsCc.getEmails(e)));
+        Registry.register(new ChannelSpec(
+                "yelmail",
+                "YelMail",
+                "yelmail.com",
+                o -> Yelmail.generate("yelmail"),
+                (e, t) -> {
+                    if (t == null || t.isBlank()) {
+                        throw new RuntimeException("internal error: token missing for yelmail");
+                    }
+                    return Yelmail.getEmails(e, t);
+                }));
+        Registry.register(new ChannelSpec(
+                "agent-temp-mail",
+                "Agent Temp Mail",
+                "agent-temp-mail.com",
+                o -> AgentTempMail.generate("agent-temp-mail"),
+                (e, t) -> {
+                    if (t == null || t.isBlank()) {
+                        throw new RuntimeException("internal error: token missing for agent-temp-mail");
+                    }
+                    return AgentTempMail.getEmails(e, t);
+                }));
+        Registry.register(new ChannelSpec(
+                "zoromail",
+                "ZoroMail",
+                "zoromail.com",
+                o -> Zoromail.generate("zoromail"),
+                (e, t) -> {
+                    if (t == null || t.isBlank()) {
+                        throw new RuntimeException("internal error: token missing for zoromail");
+                    }
+                    return Zoromail.getEmails(e, t);
+                }));
+        Registry.register(new ChannelSpec(
+                "imail-us-cc",
+                "imail.us.cc",
+                "imail.us.cc",
+                o -> ImailUsCc.generate("imail-us-cc",
+                        ImailUsCc.isDomainSupported(o.getDomain()) ? o.getDomain() : null),
+                (e, t) -> {
+                    if (t == null || t.isBlank()) {
+                        throw new RuntimeException("internal error: token missing for imail-us-cc");
+                    }
+                    return ImailUsCc.getEmails(e, t);
+                }));
+        Registry.register(new ChannelSpec(
+                "tempmail-ai",
+                "TempMail.ai",
+                "tempmail.ai",
+                o -> TempmailAi.generate("tempmail-ai"),
+                (e, t) -> {
+                    if (t == null || t.isBlank()) {
+                        throw new RuntimeException("internal error: token missing for tempmail-ai");
+                    }
+                    return TempmailAi.getEmails(e, t);
+                }));
+        Registry.register(new ChannelSpec(
+                "tempmail-now",
+                "TempMail.now",
+                "tempmail.now",
+                o -> TempmailNow.generate("tempmail-now"),
+                (e, t) -> {
+                    if (t == null || t.isBlank()) {
+                        throw new RuntimeException("internal error: token missing for tempmail-now");
+                    }
+                    return TempmailNow.getEmails(e, t);
+                }));
+        Registry.register(new ChannelSpec(
+                "stopmailing",
+                "StopMailing",
+                "stopmailing.net",
+                o -> Stopmailing.generate("stopmailing"),
+                (e, t) -> Stopmailing.getEmails(e, t)));
+        Registry.register(new ChannelSpec(
+                "meowmail",
+                "MeowMail",
+                "meowmail.in",
+                o -> Meowmail.generate("meowmail"),
+                (e, t) -> Meowmail.getEmails(e, t)));
+        Registry.register(new ChannelSpec(
+                "mohmal",
+                "Mohmal",
+                "mohmal.com",
+                o -> Mohmal.generate("mohmal"),
+                (e, t) -> {
+                    if (t == null || t.isBlank()) {
+                        throw new RuntimeException("internal error: token missing for mohmal");
+                    }
+                    return Mohmal.getEmails(e, t);
+                }));
+        Registry.register(new ChannelSpec(
+                "anonibox",
+                "Anonibox",
+                "anonibox.com",
+                o -> Anonibox.generate("anonibox"),
+                (e, t) -> {
+                    if (t == null || t.isBlank()) {
+                        throw new RuntimeException("internal error: token missing for anonibox");
+                    }
+                    return Anonibox.getEmails(e, t);
+                }));
+        Registry.register(new ChannelSpec(
+                "txen-de",
+                "Txen.de",
+                "txen.de",
+                o -> TxenDe.generate("txen-de"),
+                (e, t) -> {
+                    if (t == null || t.isBlank()) {
+                        throw new RuntimeException("internal error: token missing for txen-de");
+                    }
+                    return TxenDe.getEmails(e, t);
+                }));
+        Registry.register(new ChannelSpec(
+                "burnermailbox",
+                "BurnerMailbox",
+                "burnermailbox.com",
+                o -> Burnermailbox.generate("burnermailbox"),
+                (e, t) -> {
+                    if (t == null || t.isBlank()) {
+                        throw new RuntimeException("internal error: token missing for burnermailbox");
+                    }
+                    return Burnermailbox.getEmails(e, t);
+                }));
     }
 }

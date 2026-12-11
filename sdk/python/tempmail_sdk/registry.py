@@ -238,6 +238,18 @@ from .providers import (
     tempmails_cc,
     geniusgsm,
     temp_tf,
+    yelmail,
+    agent_temp_mail,
+    zoromail,
+    imail_us_cc,
+    tempmail_ai,
+    tempmail_now,
+    stopmailing,
+    meowmail,
+    mohmal,
+    anonibox,
+    txen_de,
+    burnermailbox,
 )
 
 
@@ -3398,5 +3410,125 @@ register_channel(
             "alviongroup.cloud", "alviongroup-cloud"
         ),
         get_emails=lambda e, t: tempmails_cc.get_emails(e),
+    )
+)
+register_channel(
+    ChannelSpec(
+        channel="yelmail",
+        name="YelMail",
+        website="yelmail.com",
+        generate=lambda o: yelmail.generate_email(),
+        get_emails=lambda e, t: yelmail.get_emails(
+            e, _require_token(t, "yelmail")
+        ),
+    )
+)
+register_channel(
+    ChannelSpec(
+        channel="agent-temp-mail",
+        name="Agent Temp Mail",
+        website="agent-temp-mail.com",
+        generate=lambda o: agent_temp_mail.generate_email(),
+        get_emails=lambda e, t: agent_temp_mail.get_emails(
+            e, _require_token(t, "agent-temp-mail")
+        ),
+    )
+)
+register_channel(
+    ChannelSpec(
+        channel="zoromail",
+        name="ZoroMail",
+        website="zoromail.com",
+        generate=lambda o: zoromail.generate_email(),
+        get_emails=lambda e, t: zoromail.get_emails(
+            e, _require_token(t, "zoromail")
+        ),
+    )
+)
+register_channel(
+    ChannelSpec(
+        channel="imail-us-cc",
+        name="imail.us.cc",
+        website="imail.us.cc",
+        generate=lambda o: imail_us_cc.generate_email(o.domain),
+        get_emails=lambda e, t: imail_us_cc.get_emails(
+            e, _require_token(t, "imail-us-cc")
+        ),
+    )
+)
+register_channel(
+    ChannelSpec(
+        channel="tempmail-ai",
+        name="TempMail.ai",
+        website="tempmail.ai",
+        generate=lambda o: tempmail_ai.generate_email(),
+        get_emails=lambda e, t: tempmail_ai.get_emails(
+            e, _require_token(t, "tempmail-ai")
+        ),
+    )
+)
+register_channel(
+    ChannelSpec(
+        channel="tempmail-now",
+        name="TempMail.now",
+        website="tempmail.now",
+        generate=lambda o: tempmail_now.generate_email(),
+        get_emails=lambda e, t: tempmail_now.get_emails(
+            e, _require_token(t, "tempmail-now")
+        ),
+    )
+)
+register_channel(
+    ChannelSpec(
+        channel="stopmailing",
+        name="StopMailing",
+        website="stopmailing.net",
+        generate=lambda o: stopmailing.generate_email(),
+        get_emails=lambda e, t: stopmailing.get_emails(e, t),
+    )
+)
+register_channel(
+    ChannelSpec(
+        channel="meowmail",
+        name="MeowMail",
+        website="meowmail.in",
+        generate=lambda o: meowmail.generate_email(),
+        get_emails=lambda e, t: meowmail.get_emails(e, t),
+    )
+)
+register_channel(
+    ChannelSpec(
+        channel="mohmal",
+        name="Mohmal",
+        website="mohmal.com",
+        generate=lambda o: mohmal.generate_email(),
+        get_emails=lambda e, t: mohmal.get_emails(e, _require_token(t, "mohmal")),
+    )
+)
+register_channel(
+    ChannelSpec(
+        channel="anonibox",
+        name="Anonibox",
+        website="anonibox.com",
+        generate=lambda o: anonibox.generate_email(),
+        get_emails=lambda e, t: anonibox.get_emails(e, _require_token(t, "anonibox")),
+    )
+)
+register_channel(
+    ChannelSpec(
+        channel="txen-de",
+        name="Txen.de",
+        website="txen.de",
+        generate=lambda o: txen_de.generate_email(),
+        get_emails=lambda e, t: txen_de.get_emails(e, _require_token(t, "txen-de")),
+    )
+)
+register_channel(
+    ChannelSpec(
+        channel="burnermailbox",
+        name="BurnerMailbox",
+        website="burnermailbox.com",
+        generate=lambda o: burnermailbox.generate_email(),
+        get_emails=lambda e, t: burnermailbox.get_emails(e, _require_token(t, "burnermailbox")),
     )
 )

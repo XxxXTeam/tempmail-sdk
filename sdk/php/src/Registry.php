@@ -147,11 +147,24 @@ use ChanhanzhanX\TempMail\Providers\TempMailGg;
 use ChanhanzhanX\TempMail\Providers\Tmpkit;
 use ChanhanzhanX\TempMail\Providers\Internxt;
 use ChanhanzhanX\TempMail\Providers\GeneratorEmail;
+// 第五轮新增渠道 provider 导入
+use ChanhanzhanX\TempMail\Providers\Yelmail;
+use ChanhanzhanX\TempMail\Providers\AgentTempMail;
+use ChanhanzhanX\TempMail\Providers\Zoromail;
+use ChanhanzhanX\TempMail\Providers\ImailUsCc;
+use ChanhanzhanX\TempMail\Providers\TempmailAi;
+use ChanhanzhanX\TempMail\Providers\TempmailNow;
+use ChanhanzhanX\TempMail\Providers\Stopmailing;
+use ChanhanzhanX\TempMail\Providers\Meowmail;
+use ChanhanzhanX\TempMail\Providers\Mohmal;
+use ChanhanzhanX\TempMail\Providers\Anonibox;
+use ChanhanzhanX\TempMail\Providers\TxenDe;
+use ChanhanzhanX\TempMail\Providers\Burnermailbox;
 
 /**
  * 渠道注册表：单一事实来源
  *
- * 按 ChannelData 定义的顺序（与 baseline 逐行一致）注册全部 316 个渠道。
+ * 按 ChannelData 定义的顺序（与 baseline 逐行一致）注册全部 328 个渠道。
  * 有真实现的渠道绑定对应 provider 闭包，其余绑定桩实现。
  * listChannels / getChannelInfo / 两个 dispatch 全部由注册表派生。
  */
@@ -1399,6 +1412,83 @@ final class Registry
         $ov['alviongroup-cloud'] = [
             static fn (GenerateEmailOptions $o): EmailInfo => TempmailsCc::generateAtDomain('alviongroup-cloud', 'alviongroup.cloud'),
             static fn (string $e, ?string $t): array => TempmailsCc::getEmails($e),
+        ];
+
+        // === Go 端第五轮新增渠道同步绑定 ===
+
+        // yelmail：匿名建箱，X-Inbox-Token 读信（token 存 "inboxID|token"）
+        $ov['yelmail'] = [
+            static fn (GenerateEmailOptions $o): EmailInfo => Yelmail::generate(),
+            static fn (string $e, ?string $t): array => Yelmail::getEmails($e, $t),
+        ];
+
+        // agent-temp-mail：私钥即 Bearer 令牌，/v1/easy 工具接口读信
+        $ov['agent-temp-mail'] = [
+            static fn (GenerateEmailOptions $o): EmailInfo => AgentTempMail::generate(),
+            static fn (string $e, ?string $t): array => AgentTempMail::getEmails($e, $t),
+        ];
+
+        // zoromail：op 操作码 JSON API（generate/inbox/message）
+        $ov['zoromail'] = [
+            static fn (GenerateEmailOptions $o): EmailInfo => Zoromail::generate(),
+            static fn (string $e, ?string $t): array => Zoromail::getEmails($e, $t),
+        ];
+
+        // imail-us-cc：支持白名单域名建箱，?token= 鉴权读信
+        $ov['imail-us-cc'] = [
+            static fn (GenerateEmailOptions $o): EmailInfo => ImailUsCc::generate('imail-us-cc', $o->domain),
+            static fn (string $e, ?string $t): array => ImailUsCc::getEmails($e, $t),
+        ];
+
+        // tempmail-ai：创建账号 + 换令牌，Bearer 读信（列表 + 逐封详情）
+        $ov['tempmail-ai'] = [
+            static fn (GenerateEmailOptions $o): EmailInfo => TempmailAi::generate(),
+            static fn (string $e, ?string $t): array => TempmailAi::getEmails($e, $t),
+        ];
+
+        // tempmail-now：Set-Cookie 会话，Cookie 头读信
+        $ov['tempmail-now'] = [
+            static fn (GenerateEmailOptions $o): EmailInfo => TempmailNow::generate(),
+            static fn (string $e, ?string $t): array => TempmailNow::getEmails($e, $t),
+        ];
+
+        // === 渠道追加批次：baseline 尾部 3 个新增渠道（顺序固定） ===
+
+        // stopmailing：匿名建箱，地址即凭据；响应含未转义控制字符，解析前净化
+        $ov['stopmailing'] = [
+            static fn (GenerateEmailOptions $o): EmailInfo => Stopmailing::generate(),
+            static fn (string $e, ?string $t): array => Stopmailing::getEmails($e, $t),
+        ];
+
+        // meowmail：匿名建箱，地址即凭据（列表 + 逐封详情）
+        $ov['meowmail'] = [
+            static fn (GenerateEmailOptions $o): EmailInfo => Meowmail::generate(),
+            static fn (string $e, ?string $t): array => Meowmail::getEmails($e, $t),
+        ];
+
+        // mohmal：connect.sid 会话，Cookie 头读信（token 必填）
+        $ov['mohmal'] = [
+            static fn (GenerateEmailOptions $o): EmailInfo => Mohmal::generate(),
+            static fn (string $e, ?string $t): array => Mohmal::getEmails($e, $t),
+        ];
+
+        // === 渠道追加批次（第 2 批）：baseline 尾部 3 个新增渠道（顺序固定） ===
+
+        // anonibox：www 主机 REST + Bearer token，地址进路径需 URL 编码
+        $ov['anonibox'] = [
+            static fn (GenerateEmailOptions $o): EmailInfo => Anonibox::generate(),
+            static fn (string $e, ?string $t): array => Anonibox::getEmails($e, $t),
+        ];
+
+        // txen-de / burnermailbox：共享 Livewire2 引擎（token 存 fingerprint + serverMemo 会话 JSON）
+        $ov['txen-de'] = [
+            static fn (GenerateEmailOptions $o): EmailInfo => TxenDe::generate(),
+            static fn (string $e, ?string $t): array => TxenDe::getEmails($e, $t),
+        ];
+
+        $ov['burnermailbox'] = [
+            static fn (GenerateEmailOptions $o): EmailInfo => Burnermailbox::generate(),
+            static fn (string $e, ?string $t): array => Burnermailbox::getEmails($e, $t),
         ];
 
         return $ov;

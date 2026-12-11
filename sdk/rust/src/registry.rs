@@ -3385,6 +3385,132 @@ fn build_registry() -> Vec<ChannelSpec> {
         get_emails: Box::new(|email, token| providers::tempmails_cc::get_emails(email)),
     });
 
+    reg.push(ChannelSpec {
+        channel: Channel::Yelmail,
+        name: "YelMail",
+        website: "yelmail.com",
+        generate: Box::new(|duration, domain| providers::yelmail::generate_email()),
+        get_emails: Box::new(|email, token| {
+            let t = token.ok_or("token is required for yelmail")?;
+            providers::yelmail::get_emails(email, t)
+        }),
+    });
+
+    reg.push(ChannelSpec {
+        channel: Channel::AgentTempMail,
+        name: "Agent Temp Mail",
+        website: "agent-temp-mail.com",
+        generate: Box::new(|duration, domain| providers::agent_temp_mail::generate_email()),
+        get_emails: Box::new(|email, token| {
+            let t = token.ok_or("token is required for agent-temp-mail")?;
+            providers::agent_temp_mail::get_emails(email, t)
+        }),
+    });
+
+    reg.push(ChannelSpec {
+        channel: Channel::Zoromail,
+        name: "ZoroMail",
+        website: "zoromail.com",
+        generate: Box::new(|duration, domain| providers::zoromail::generate_email()),
+        get_emails: Box::new(|email, token| {
+            let t = token.ok_or("token is required for zoromail")?;
+            providers::zoromail::get_emails(email, t)
+        }),
+    });
+
+    reg.push(ChannelSpec {
+        channel: Channel::ImailUsCc,
+        name: "imail.us.cc",
+        website: "imail.us.cc",
+        generate: Box::new(|duration, domain| providers::imail_us_cc::generate_email(domain)),
+        get_emails: Box::new(|email, token| {
+            let t = token.ok_or("token is required for imail-us-cc")?;
+            providers::imail_us_cc::get_emails(email, t)
+        }),
+    });
+
+    reg.push(ChannelSpec {
+        channel: Channel::TempmailAi,
+        name: "TempMail.ai",
+        website: "tempmail.ai",
+        generate: Box::new(|duration, domain| providers::tempmail_ai::generate_email()),
+        get_emails: Box::new(|email, token| {
+            let t = token.ok_or("token is required for tempmail-ai")?;
+            providers::tempmail_ai::get_emails(email, t)
+        }),
+    });
+
+    reg.push(ChannelSpec {
+        channel: Channel::TempmailNow,
+        name: "TempMail.now",
+        website: "tempmail.now",
+        generate: Box::new(|duration, domain| providers::tempmail_now::generate_email()),
+        get_emails: Box::new(|email, token| {
+            let t = token.ok_or("token is required for tempmail-now")?;
+            providers::tempmail_now::get_emails(email, t)
+        }),
+    });
+
+    reg.push(ChannelSpec {
+        channel: Channel::Stopmailing,
+        name: "StopMailing",
+        website: "stopmailing.net",
+        generate: Box::new(|duration, domain| providers::stopmailing::generate_email()),
+        get_emails: Box::new(|email, token| providers::stopmailing::get_emails(email, token)),
+    });
+
+    reg.push(ChannelSpec {
+        channel: Channel::Meowmail,
+        name: "MeowMail",
+        website: "meowmail.in",
+        generate: Box::new(|duration, domain| providers::meowmail::generate_email()),
+        get_emails: Box::new(|email, token| providers::meowmail::get_emails(email, token)),
+    });
+
+    reg.push(ChannelSpec {
+        channel: Channel::Mohmal,
+        name: "Mohmal",
+        website: "mohmal.com",
+        generate: Box::new(|duration, domain| providers::mohmal::generate_email()),
+        get_emails: Box::new(|email, token| {
+            let t = token.ok_or("token is required for mohmal")?;
+            providers::mohmal::get_emails(email, Some(t))
+        }),
+    });
+
+    reg.push(ChannelSpec {
+        channel: Channel::Anonibox,
+        name: "Anonibox",
+        website: "anonibox.com",
+        generate: Box::new(|duration, domain| providers::anonibox::generate_email()),
+        get_emails: Box::new(|email, token| {
+            let t = token.ok_or("token is required for anonibox")?;
+            providers::anonibox::get_emails(email, Some(t))
+        }),
+    });
+
+    reg.push(ChannelSpec {
+        channel: Channel::TxenDe,
+        name: "Txen.de",
+        website: "txen.de",
+        generate: Box::new(|duration, domain| providers::txen_de::generate_email(domain)),
+        get_emails: Box::new(|email, token| {
+            let t = token.ok_or("token is required for txen-de")?;
+            providers::txen_de::get_emails(email, Some(t))
+        }),
+    });
+
+    reg.push(ChannelSpec {
+        channel: Channel::Burnermailbox,
+        name: "BurnerMailbox",
+        website: "burnermailbox.com",
+        generate: Box::new(|duration, domain| providers::burnermailbox::generate_email(domain)),
+        get_emails: Box::new(|email, token| {
+            let t = token.ok_or("token is required for burnermailbox")?;
+            providers::burnermailbox::get_emails(email, Some(t))
+        }),
+    });
+
     reg
 }
 

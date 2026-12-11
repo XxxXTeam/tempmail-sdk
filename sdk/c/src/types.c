@@ -322,6 +322,18 @@ static const char *channel_names[] = {
     "temp-tf",
     "anotherkevin-com",
     "alviongroup-cloud",
+    "yelmail",
+    "agent-temp-mail",
+    "zoromail",
+    "imail-us-cc",
+    "tempmail-ai",
+    "tempmail-now",
+    "stopmailing",
+    "meowmail",
+    "mohmal",
+    "anonibox",
+    "txen-de",
+    "burnermailbox",
 };
 
 const char *tm_channel_name(tm_channel_t channel) {
@@ -351,6 +363,30 @@ const char *tm_channel_name(tm_channel_t channel) {
     return "anotherkevin-com";
   case CHANNEL_ALVIONGROUP_CLOUD:
     return "alviongroup-cloud";
+  case CHANNEL_YELMAIL:
+    return "yelmail";
+  case CHANNEL_AGENT_TEMP_MAIL:
+    return "agent-temp-mail";
+  case CHANNEL_ZOROMAIL:
+    return "zoromail";
+  case CHANNEL_IMAIL_US_CC:
+    return "imail-us-cc";
+  case CHANNEL_TEMPMAIL_AI:
+    return "tempmail-ai";
+  case CHANNEL_TEMPMAIL_NOW:
+    return "tempmail-now";
+  case CHANNEL_STOPMAILING:
+    return "stopmailing";
+  case CHANNEL_MEOWMAIL:
+    return "meowmail";
+  case CHANNEL_MOHMAL:
+    return "mohmal";
+  case CHANNEL_ANONIBOX:
+    return "anonibox";
+  case CHANNEL_TXEN_DE:
+    return "txen-de";
+  case CHANNEL_BURNERMAILBOX:
+    return "burnermailbox";
   default:
     break;
   }

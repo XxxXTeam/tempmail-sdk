@@ -3671,6 +3671,77 @@ static tm_email_info_t *tm_reg_gen_343(const tm_gen_ctx_t *ctx) {
                          CHANNEL_ALVIONGROUP_CLOUD);
 }
 
+static tm_email_info_t *tm_reg_gen_344(const tm_gen_ctx_t *ctx) {
+  /* CHANNEL_YELMAIL */
+  (void)ctx;
+  return tm_provider_yelmail_generate();
+}
+
+static tm_email_info_t *tm_reg_gen_345(const tm_gen_ctx_t *ctx) {
+  /* CHANNEL_AGENT_TEMP_MAIL */
+  (void)ctx;
+  return tm_provider_agent_temp_mail_generate();
+}
+
+static tm_email_info_t *tm_reg_gen_346(const tm_gen_ctx_t *ctx) {
+  /* CHANNEL_ZOROMAIL */
+  (void)ctx;
+  return tm_provider_zoromail_generate();
+}
+
+static tm_email_info_t *tm_reg_gen_347(const tm_gen_ctx_t *ctx) {
+  /* CHANNEL_IMAIL_US_CC */
+  return tm_provider_imail_us_cc_generate(ctx->domain);
+}
+
+static tm_email_info_t *tm_reg_gen_348(const tm_gen_ctx_t *ctx) {
+  /* CHANNEL_TEMPMAIL_AI */
+  (void)ctx;
+  return tm_provider_tempmail_ai_generate();
+}
+
+static tm_email_info_t *tm_reg_gen_349(const tm_gen_ctx_t *ctx) {
+  /* CHANNEL_TEMPMAIL_NOW */
+  (void)ctx;
+  return tm_provider_tempmail_now_generate();
+}
+
+static tm_email_info_t *tm_reg_gen_350(const tm_gen_ctx_t *ctx) {
+  /* CHANNEL_STOPMAILING */
+  (void)ctx;
+  return tm_provider_stopmailing_generate();
+}
+
+static tm_email_info_t *tm_reg_gen_351(const tm_gen_ctx_t *ctx) {
+  /* CHANNEL_MEOWMAIL */
+  (void)ctx;
+  return tm_provider_meowmail_generate();
+}
+
+static tm_email_info_t *tm_reg_gen_352(const tm_gen_ctx_t *ctx) {
+  /* CHANNEL_MOHMAL */
+  (void)ctx;
+  return tm_provider_mohmal_generate();
+}
+
+static tm_email_info_t *tm_reg_gen_353(const tm_gen_ctx_t *ctx) {
+  /* CHANNEL_ANONIBOX */
+  (void)ctx;
+  return tm_provider_anonibox_generate();
+}
+
+static tm_email_info_t *tm_reg_gen_354(const tm_gen_ctx_t *ctx) {
+  /* CHANNEL_TXEN_DE */
+  (void)ctx;
+  return tm_provider_txen_de_generate();
+}
+
+static tm_email_info_t *tm_reg_gen_355(const tm_gen_ctx_t *ctx) {
+  /* CHANNEL_BURNERMAILBOX */
+  (void)ctx;
+  return tm_provider_burnermailbox_generate();
+}
+
 static tm_email_t *tm_reg_get_237(const char *email, const char *token, int *count) {
   /* CHANNEL_BLONDMAIL_COM */
   (void)token;
@@ -3865,6 +3936,78 @@ static tm_email_t *tm_reg_get_271(const char *email, const char *token, int *cou
 static tm_email_t *tm_reg_get_272(const char *email, const char *token, int *count) {
   /* CHANNEL_ALVIONGROUP_CLOUD */
   return tm_provider_tempmails_cc_get_emails(email, count);
+}
+
+static tm_email_t *tm_reg_get_273(const char *email, const char *token, int *count) {
+  /* CHANNEL_YELMAIL */
+  return tm_provider_yelmail_get_emails(email, token, count);
+}
+
+static tm_email_t *tm_reg_get_274(const char *email, const char *token, int *count) {
+  /* CHANNEL_AGENT_TEMP_MAIL */
+  return tm_provider_agent_temp_mail_get_emails(email, token, count);
+}
+
+static tm_email_t *tm_reg_get_275(const char *email, const char *token, int *count) {
+  /* CHANNEL_ZOROMAIL */
+  return tm_provider_zoromail_get_emails(email, token, count);
+}
+
+static tm_email_t *tm_reg_get_276(const char *email, const char *token, int *count) {
+  /* CHANNEL_IMAIL_US_CC */
+  return tm_provider_imail_us_cc_get_emails(email, token, count);
+}
+
+static tm_email_t *tm_reg_get_277(const char *email, const char *token, int *count) {
+  /* CHANNEL_TEMPMAIL_AI */
+  return tm_provider_tempmail_ai_get_emails(email, token, count);
+}
+
+static tm_email_t *tm_reg_get_278(const char *email, const char *token, int *count) {
+  /* CHANNEL_TEMPMAIL_NOW */
+  return tm_provider_tempmail_now_get_emails(email, token, count);
+}
+
+static tm_email_t *tm_reg_get_279(const char *email, const char *token, int *count) {
+  /* CHANNEL_STOPMAILING */
+  return tm_provider_stopmailing_get_emails(email, token, count);
+}
+
+static tm_email_t *tm_reg_get_280(const char *email, const char *token, int *count) {
+  /* CHANNEL_MEOWMAIL */
+  return tm_provider_meowmail_get_emails(email, token, count);
+}
+
+static tm_email_t *tm_reg_get_281(const char *email, const char *token, int *count) {
+  /* CHANNEL_MOHMAL */
+  return tm_provider_mohmal_get_emails(email, token, count);
+}
+
+static tm_email_t *tm_reg_get_282(const char *email, const char *token, int *count) {
+  /* CHANNEL_ANONIBOX */
+  if (!token || !token[0]) {
+    *count = -1;
+    return NULL;
+  }
+  return tm_provider_anonibox_get_emails(email, token, count);
+}
+
+static tm_email_t *tm_reg_get_283(const char *email, const char *token, int *count) {
+  /* CHANNEL_TXEN_DE */
+  if (!token || !token[0]) {
+    *count = -1;
+    return NULL;
+  }
+  return tm_provider_txen_de_get_emails(email, token, count);
+}
+
+static tm_email_t *tm_reg_get_284(const char *email, const char *token, int *count) {
+  /* CHANNEL_BURNERMAILBOX */
+  if (!token || !token[0]) {
+    *count = -1;
+    return NULL;
+  }
+  return tm_provider_burnermailbox_get_emails(email, token, count);
 }
 
 /* ========== 有序渠道注册表（顺序即 baseline / listChannels 顺序） ========== */
@@ -4186,6 +4329,18 @@ static const tm_channel_spec_t g_channel_registry[] = {
     {CHANNEL_TEMP_TF, "temp.tf", "temp.tf", tm_reg_gen_341, tm_reg_get_270},
     {CHANNEL_ANOTHERKEVIN_COM, "anotherkevin.com", "tempmails.cc", tm_reg_gen_342, tm_reg_get_271},
     {CHANNEL_ALVIONGROUP_CLOUD, "alviongroup.cloud", "tempmails.cc", tm_reg_gen_343, tm_reg_get_272},
+    {CHANNEL_YELMAIL, "YelMail", "yelmail.com", tm_reg_gen_344, tm_reg_get_273},
+    {CHANNEL_AGENT_TEMP_MAIL, "Agent Temp Mail", "agent-temp-mail.com", tm_reg_gen_345, tm_reg_get_274},
+    {CHANNEL_ZOROMAIL, "ZoroMail", "zoromail.com", tm_reg_gen_346, tm_reg_get_275},
+    {CHANNEL_IMAIL_US_CC, "imail.us.cc", "imail.us.cc", tm_reg_gen_347, tm_reg_get_276},
+    {CHANNEL_TEMPMAIL_AI, "TempMail.ai", "tempmail.ai", tm_reg_gen_348, tm_reg_get_277},
+    {CHANNEL_TEMPMAIL_NOW, "TempMail.now", "tempmail.now", tm_reg_gen_349, tm_reg_get_278},
+    {CHANNEL_STOPMAILING, "StopMailing", "stopmailing.net", tm_reg_gen_350, tm_reg_get_279},
+    {CHANNEL_MEOWMAIL, "MeowMail", "meowmail.in", tm_reg_gen_351, tm_reg_get_280},
+    {CHANNEL_MOHMAL, "Mohmal", "mohmal.com", tm_reg_gen_352, tm_reg_get_281},
+    {CHANNEL_ANONIBOX, "Anonibox", "anonibox.com", tm_reg_gen_353, tm_reg_get_282},
+    {CHANNEL_TXEN_DE, "Txen", "txen.de", tm_reg_gen_354, tm_reg_get_283},
+    {CHANNEL_BURNERMAILBOX, "BurnerMailbox", "burnermailbox.com", tm_reg_gen_355, tm_reg_get_284},
 };
 
 #define TM_REGISTRY_N ((int)(sizeof(g_channel_registry) / sizeof(g_channel_registry[0])))

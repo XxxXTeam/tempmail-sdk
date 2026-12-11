@@ -59,7 +59,11 @@ module TempmailSdk
       DummyInbox: "dummyinbox", PlainlyKit: "plainlykit", MailboxTemp: "mailboxtemp",
       Nextmail: "nextmail", TsukaisuteMail: "tsukaisutemail", Tempmailify: "tempmailify",
       Grabmail: "grabmail", TempmailsCc: "tempmails_cc", GeniusGSM: "geniusgsm",
-      TempTf: "temp_tf"
+      TempTf: "temp_tf",
+      Yelmail: "yelmail", AgentTempMail: "agent_temp_mail", Zoromail: "zoromail",
+      ImailUsCc: "imail_us_cc", TempmailAi: "tempmail_ai", TempmailNow: "tempmail_now",
+      Stopmailing: "stopmailing", Meowmail: "meowmail", Mohmal: "mohmal",
+      Anonibox: "anonibox", TxenDe: "txen_de", Burnermailbox: "burnermailbox"
     }.freeze
 
     PROVIDER_AUTOLOADS.each do |mod_name, file|
@@ -1403,6 +1407,56 @@ module TempmailSdk
         "generator-email" => {
           generate: ->(_o) { p::GeneratorEmail.generate_email },
           get_emails: ->(e, t) { p::GeneratorEmail.get_emails(e, require_token(t, "generator-email")) }
+        },
+        "yelmail" => {
+          generate: ->(_o) { p::Yelmail.generate_email },
+          get_emails: ->(e, t) { p::Yelmail.get_emails(e, require_token(t, "yelmail")) }
+        },
+        "agent-temp-mail" => {
+          generate: ->(_o) { p::AgentTempMail.generate_email },
+          get_emails: ->(e, t) { p::AgentTempMail.get_emails(e, require_token(t, "agent-temp-mail")) }
+        },
+        "zoromail" => {
+          generate: ->(_o) { p::Zoromail.generate_email },
+          get_emails: ->(e, t) { p::Zoromail.get_emails(e, require_token(t, "zoromail")) }
+        },
+        "imail-us-cc" => {
+          generate: ->(o) { p::ImailUsCc.generate_email(o.domain) },
+          get_emails: ->(e, t) { p::ImailUsCc.get_emails(e, require_token(t, "imail-us-cc")) }
+        },
+        "tempmail-ai" => {
+          generate: ->(_o) { p::TempmailAi.generate_email },
+          get_emails: ->(e, t) { p::TempmailAi.get_emails(e, require_token(t, "tempmail-ai")) }
+        },
+        "tempmail-now" => {
+          generate: ->(_o) { p::TempmailNow.generate_email },
+          get_emails: ->(e, t) { p::TempmailNow.get_emails(e, require_token(t, "tempmail-now")) }
+        },
+        # 渠道追加批次：与 baseline 尾部 3 个新增渠道一一对应（顺序固定）
+        "stopmailing" => {
+          generate: ->(_o) { p::Stopmailing.generate_email },
+          get_emails: ->(e, _t) { p::Stopmailing.get_emails(e) }
+        },
+        "meowmail" => {
+          generate: ->(_o) { p::Meowmail.generate_email },
+          get_emails: ->(e, _t) { p::Meowmail.get_emails(e) }
+        },
+        "mohmal" => {
+          generate: ->(_o) { p::Mohmal.generate_email },
+          get_emails: ->(e, t) { p::Mohmal.get_emails(e, require_token(t, "mohmal")) }
+        },
+        # 渠道追加批次（第 2 批）：与 baseline 尾部 3 个新增渠道一一对应（顺序固定）
+        "anonibox" => {
+          generate: ->(_o) { p::Anonibox.generate_email },
+          get_emails: ->(e, t) { p::Anonibox.get_emails(e, require_token(t, "anonibox")) }
+        },
+        "txen-de" => {
+          generate: ->(_o) { p::TxenDe.generate_email },
+          get_emails: ->(e, t) { p::TxenDe.get_emails(e, require_token(t, "txen-de")) }
+        },
+        "burnermailbox" => {
+          generate: ->(_o) { p::Burnermailbox.generate_email },
+          get_emails: ->(e, t) { p::Burnermailbox.get_emails(e, require_token(t, "burnermailbox")) }
         },
       }
     end

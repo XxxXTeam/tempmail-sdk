@@ -318,7 +318,19 @@ export type Channel =
   | "geniusgsm"
   | "temp-tf"
   | "anotherkevin-com"
-  | "alviongroup-cloud";
+  | "alviongroup-cloud"
+  | "yelmail"
+  | "agent-temp-mail"
+  | "zoromail"
+  | "imail-us-cc"
+  | "tempmail-ai"
+  | "tempmail-now"
+  | "stopmailing"
+  | "meowmail"
+  | "mohmal"
+  | "anonibox"
+  | "txen-de"
+  | "burnermailbox";
 
 /**
  * 创建临时邮箱后返回的邮箱信息

@@ -2,7 +2,7 @@
 
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
 
-临时邮箱 SDK（C），公开 **304** 个 `channel` 标识，按独立服务商合并为 **109** 个 provider；其中 `linshi-co` 在 C 端保留公开标识但当前不支持生成/收信。固定域名、裸域、镜像域名和同一 API 的多域名只算同一个独立服务商。所有渠道返回**统一标准化格式**。
+临时邮箱 SDK（C），公开 **328** 个 `channel` 标识，按独立服务商合并为 **109** 个 provider；其中 `linshi-co` 在 C 端保留公开标识但当前不支持生成/收信。固定域名、裸域、镜像域名和同一 API 的多域名只算同一个独立服务商。所有渠道返回**统一标准化格式**。
 
 - **`tm_list_channels()`** 返回顺序与 `client.c` 中 `g_channel_infos` / `g_channel_try_order` 一致，并与 **Go `allChannels` / 其他 SDK 的 `listChannels`** 对齐。
 - **`tm_channel_t` 枚举常量**的数值顺序为历史兼容布局，与上表行序**不一致**；`tm_channel_name()` 按枚举值映射字符串。新增渠道时以 `tempmail_sdk.h` 为准。
@@ -330,6 +330,30 @@ cmake --build build
 | niceground-shop | `CHANNEL_NICEGROUND_SHOP` | duckmail.sbs | ✅ | duckmail 固定域名 `niceground.shop` |
 | glasswhitehub-com | `CHANNEL_GLASSWHITEHUB_COM` | duckmail.sbs | ✅ | duckmail 固定域名 `glasswhitehub.com` |
 | hubaiclass-org | `CHANNEL_HUBAICLASS_ORG` | duckmail.sbs | ✅ | duckmail 固定域名 `hubaiclass.org` |
+| dummyinbox | `CHANNEL_DUMMYINBOX` | dummyinbox.com | - | 公开 REST；地址即读取凭据 |
+| plainlykit | `CHANNEL_PLAINLYKIT` | plainlykit.com | ✅ | 内部令牌 `邮箱ID\|读取令牌`；Bearer 读列表 |
+| mailboxtemp | `CHANNEL_MAILBOXTEMP` | mailboxtemp.com | - | 公开 REST；地址即读取凭据 |
+| nextmail | `CHANNEL_NEXTMAIL` | nextmail.sh | ✅ | 内部令牌 `收件箱ID\|读取令牌`；Bearer 读列表 |
+| tsukaisutemail | `CHANNEL_TSUKAISUTEMAIL` | tsukaisutemail.com | - | 公开 REST；地址即读取凭据 |
+| tempmailify | `CHANNEL_TEMPMAILIFY` | tempmailify.com | ✅ | Bearer 读列表；详情失败回退摘要 |
+| grabmail | `CHANNEL_GRABMAIL` | grabmail.io | - | 地址即邮箱；按地址查询 |
+| tempmails-cc | `CHANNEL_TEMPMAILS_CC` | tempmails.cc | - | 地址即邮箱；公开免费域名 |
+| geniusgsm | `CHANNEL_GENIUSGSM` | tempmail.geniusgsm.com | ✅ | 内部令牌即收件箱 ID |
+| temp-tf | `CHANNEL_TEMP_TF` | temp.tf | - | 公开 API；`bodyContentType` 归位正文 |
+| anotherkevin-com | `CHANNEL_ANOTHERKEVIN_COM` | tempmails.cc | - | tempmails.cc 固定域名 `anotherkevin.com` |
+| alviongroup-cloud | `CHANNEL_ALVIONGROUP_CLOUD` | tempmails.cc | - | tempmails.cc 固定域名 `alviongroup.cloud` |
+| yelmail | `CHANNEL_YELMAIL` | yelmail.com | ✅ | `POST /api/v1/inboxes`；token 为 `收件箱ID\|token`，`X-Inbox-Token` 读信 |
+| agent-temp-mail | `CHANNEL_AGENT_TEMP_MAIL` | agent-temp-mail.com | ✅ | `POST /v1/bootstrap` 返回 Ed25519 私钥；Bearer 调 `/v1/easy`，仅 text |
+| zoromail | `CHANNEL_ZOROMAIL` | zoromail.com | ✅ | `api.php` + `op` 操作码；Bearer；需 Origin/Referer |
+| imail-us-cc | `CHANNEL_IMAIL_US_CC` | imail.us.cc | ✅ | `POST /v1/inbox` 返回 access_token；`full=1` 列表含正文 |
+| tempmail-ai | `CHANNEL_TEMPMAIL_AI` | tempmail.ai | ✅ | `POST /accounts` + `POST /token` 换 Bearer；逐封取正文 |
+| tempmail-now | `CHANNEL_TEMPMAIL_NOW` | tempmail.now | ✅ | Cookie 会话；`/fetch_emails` 返回 HTML 正文 |
+| stopmailing | `CHANNEL_STOPMAILING` | stopmailing.net | - | 公开 REST；地址即读取凭据；响应含裸控制字符需净化 |
+| meowmail | `CHANNEL_MEOWMAIL` | meowmail.in | - | `POST /api/v1/inboxes`；地址即读取凭据 |
+| mohmal | `CHANNEL_MOHMAL` | mohmal.com | ✅ | `connect.sid` Cookie 会话；不跟随 302 捕获会话 |
+| anonibox | `CHANNEL_ANONIBOX` | anonibox.com | ✅ | 公开 REST；Bearer token；直连 `www.` 主机避免 307 丢 Authorization；地址进路径需 URL 编码 |
+| txen-de | `CHANNEL_TXEN_DE` | txen.de | ✅ | Laravel Livewire 组件协议；token 存 fingerprint+serverMemo 会话 JSON |
+| burnermailbox | `CHANNEL_BURNERMAILBOX` | burnermailbox.com | ✅ | Laravel Livewire 组件协议；与 txen-de 共享同一引擎，仅 URL 集不同 |
 
 ## 快速开始
 

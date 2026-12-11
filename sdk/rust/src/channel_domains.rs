@@ -141,6 +141,24 @@ static CHANNEL_DOMAINS: LazyLock<HashMap<Channel, Vec<&'static str>>> = LazyLock
     m.insert(Channel::TempTF, vec![]);
     m.insert(Channel::AnotherkevinCom, vec!["anotherkevin.com"]);
     m.insert(Channel::AlviongroupCloud, vec!["alviongroup.cloud"]);
+    m.insert(Channel::Yelmail, vec!["sent.bd"]);
+    m.insert(Channel::AgentTempMail, vec!["agent-temp-mail.com"]);
+    m.insert(Channel::Zoromail, vec!["zoromail.com"]);
+    m.insert(
+        Channel::ImailUsCc,
+        vec!["imail.us.cc", "rerouter.online", "agpm.eu.cc", "indev.eu.cc"],
+    );
+    m.insert(Channel::TempmailAi, vec!["tempmail.ai"]);
+    m.insert(Channel::TempmailNow, vec!["tempmail.now"]);
+    m.insert(Channel::Stopmailing, vec!["stopmailing.net"]);
+    m.insert(Channel::Meowmail, vec!["meowmail.in"]);
+    m.insert(Channel::Mohmal, vec!["emailnox.live", "haloforge.info"]);
+    m.insert(Channel::Anonibox, vec!["bukvar.cc", "trola.cc"]);
+    m.insert(
+        Channel::TxenDe,
+        vec!["wsym.de", "xrap.de", "skyrt.de", "niede.de"],
+    );
+    m.insert(Channel::Burnermailbox, vec!["temeilo.com"]);
     m
 });
 
@@ -177,6 +195,12 @@ static DYNAMIC_DOMAIN_CHANNELS: LazyLock<HashSet<Channel>> = LazyLock::new(|| {
     s.insert(Channel::MailboxTemp);
     s.insert(Channel::Nextmail);
     s.insert(Channel::TempmailsCc);
+    s.insert(Channel::TempmailAi);
+    s.insert(Channel::TempmailNow);
+    s.insert(Channel::Mohmal);
+    s.insert(Channel::Anonibox);
+    s.insert(Channel::TxenDe);
+    s.insert(Channel::Burnermailbox);
     s
 });
 

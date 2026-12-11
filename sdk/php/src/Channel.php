@@ -7,7 +7,7 @@ namespace ChanhanzhanX\TempMail;
 /**
  * 渠道标识常量类
  *
- * 暴露全部 316 个渠道 slug 常量，便于调用方以类型友好的方式引用渠道。
+ * 暴露全部 328 个渠道 slug 常量，便于调用方以类型友好的方式引用渠道。
  * 常量值即渠道标识字符串。由 .channel_meta.json 生成。
  */
 final class Channel
@@ -644,4 +644,28 @@ final class Channel
     public const ANOTHERKEVIN_COM = "anotherkevin-com";
     /** alviongroup.cloud */
     public const ALVIONGROUP_CLOUD = "alviongroup-cloud";
+    /** YelMail（yelmail.com） */
+    public const YELMAIL = "yelmail";
+    /** Agent Temp Mail（agent-temp-mail.com） */
+    public const AGENT_TEMP_MAIL = "agent-temp-mail";
+    /** ZoroMail（zoromail.com） */
+    public const ZOROMAIL = "zoromail";
+    /** imail.us.cc（imail.us.cc） */
+    public const IMAIL_US_CC = "imail-us-cc";
+    /** TempMail.ai（tempmail.ai） */
+    public const TEMPMAIL_AI = "tempmail-ai";
+    /** TempMail.now（tempmail.now） */
+    public const TEMPMAIL_NOW = "tempmail-now";
+    /** StopMailing（stopmailing.net） */
+    public const STOPMAILING = "stopmailing";
+    /** MeowMail（meowmail.in） */
+    public const MEOWMAIL = "meowmail";
+    /** Mohmal（mohmal.com） */
+    public const MOHMAL = "mohmal";
+    /** Anonibox（anonibox.com） */
+    public const ANONIBOX = "anonibox";
+    /** Txen（txen.de） */
+    public const TXEN_DE = "txen-de";
+    /** BurnerMailbox（burnermailbox.com） */
+    public const BURNERMAILBOX = "burnermailbox";
 }

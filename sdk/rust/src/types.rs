@@ -805,6 +805,42 @@ pub enum Channel {
     /// tempmails.cc 服务方域名 alviongroup.cloud
     #[serde(rename = "alviongroup-cloud")]
     AlviongroupCloud,
+    /// YelMail 独立服务
+    #[serde(rename = "yelmail")]
+    Yelmail,
+    /// Agent Temp Mail 独立服务
+    #[serde(rename = "agent-temp-mail")]
+    AgentTempMail,
+    /// ZoroMail 独立服务
+    #[serde(rename = "zoromail")]
+    Zoromail,
+    /// imail.us.cc 独立服务
+    #[serde(rename = "imail-us-cc")]
+    ImailUsCc,
+    /// TempMail.ai 独立服务
+    #[serde(rename = "tempmail-ai")]
+    TempmailAi,
+    /// TempMail.now 独立服务
+    #[serde(rename = "tempmail-now")]
+    TempmailNow,
+    /// StopMailing 独立服务
+    #[serde(rename = "stopmailing")]
+    Stopmailing,
+    /// MeowMail 独立服务
+    #[serde(rename = "meowmail")]
+    Meowmail,
+    /// Mohmal 独立服务
+    #[serde(rename = "mohmal")]
+    Mohmal,
+    /// Anonibox 独立服务
+    #[serde(rename = "anonibox")]
+    Anonibox,
+    /// Txen.de 独立服务
+    #[serde(rename = "txen-de")]
+    TxenDe,
+    /// BurnerMailbox 独立服务
+    #[serde(rename = "burnermailbox")]
+    Burnermailbox,
 }
 
 impl std::fmt::Display for Channel {
@@ -1147,6 +1183,18 @@ impl std::fmt::Display for Channel {
             Channel::TempTF => write!(f, "temp-tf"),
             Channel::AnotherkevinCom => write!(f, "anotherkevin-com"),
             Channel::AlviongroupCloud => write!(f, "alviongroup-cloud"),
+            Channel::Yelmail => write!(f, "yelmail"),
+            Channel::AgentTempMail => write!(f, "agent-temp-mail"),
+            Channel::Zoromail => write!(f, "zoromail"),
+            Channel::ImailUsCc => write!(f, "imail-us-cc"),
+            Channel::TempmailAi => write!(f, "tempmail-ai"),
+            Channel::TempmailNow => write!(f, "tempmail-now"),
+            Channel::Stopmailing => write!(f, "stopmailing"),
+            Channel::Meowmail => write!(f, "meowmail"),
+            Channel::Mohmal => write!(f, "mohmal"),
+            Channel::Anonibox => write!(f, "anonibox"),
+            Channel::TxenDe => write!(f, "txen-de"),
+            Channel::Burnermailbox => write!(f, "burnermailbox"),
         }
     }
 }

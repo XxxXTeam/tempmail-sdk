@@ -160,6 +160,24 @@ final class ProviderUtil {
     }
 
     /**
+     * 将 ISO 8601 时间串转为毫秒时间戳。
+     *
+     * @param iso ISO 时间串
+     * @return 毫秒时间戳，空串或解析失败返回 null
+     */
+    static Long parseIsoMillis(String iso) {
+        if (iso == null || iso.isBlank()) {
+            return null;
+        }
+        try {
+            return java.time.OffsetDateTime.parse(iso.replace("Z", "+00:00"))
+                    .toInstant().toEpochMilli();
+        } catch (RuntimeException ignored) {
+            return null;
+        }
+    }
+
+    /**
      * Base64 编码。
      *
      * @param data 原始字节

@@ -4303,4 +4303,185 @@ func init() {
 		},
 	})
 
+	registerChannel(ChannelSpec{
+		Channel: ChannelYelmail,
+		Name:    "YelMail",
+		Website: "yelmail.com",
+		Generate: func(opts *GenerateEmailOptions) (*EmailInfo, error) {
+			return fromMailbox(prov.YelmailGenerate())
+		},
+		GetEmails: func(email, token string) ([]Email, error) {
+			if token == "" {
+				return nil, fmt.Errorf("internal error: token missing for yelmail channel")
+			}
+			return normEmailsResult(prov.YelmailGetEmails(token, email))
+		},
+	})
+
+	registerChannel(ChannelSpec{
+		Channel: ChannelAgentTempMail,
+		Name:    "Agent Temp Mail",
+		Website: "agent-temp-mail.com",
+		Generate: func(opts *GenerateEmailOptions) (*EmailInfo, error) {
+			return fromMailbox(prov.AgentTempMailGenerate())
+		},
+		GetEmails: func(email, token string) ([]Email, error) {
+			if token == "" {
+				return nil, fmt.Errorf("internal error: token missing for agent-temp-mail channel")
+			}
+			return normEmailsResult(prov.AgentTempMailGetEmails(token, email))
+		},
+	})
+
+	registerChannel(ChannelSpec{
+		Channel: ChannelZoromail,
+		Name:    "ZoroMail",
+		Website: "zoromail.com",
+		Generate: func(opts *GenerateEmailOptions) (*EmailInfo, error) {
+			return fromMailbox(prov.ZoroMailGenerate())
+		},
+		GetEmails: func(email, token string) ([]Email, error) {
+			if token == "" {
+				return nil, fmt.Errorf("internal error: token missing for zoromail channel")
+			}
+			return normEmailsResult(prov.ZoroMailGetEmails(token, email))
+		},
+	})
+
+	registerChannel(ChannelSpec{
+		Channel: ChannelImailUsCc,
+		Name:    "imail.us.cc",
+		Website: "imail.us.cc",
+		Generate: func(opts *GenerateEmailOptions) (*EmailInfo, error) {
+			domain := ""
+			if opts.Domain != nil {
+				domain = *opts.Domain
+				if domain != "" && !prov.ImailDomainSupported(domain) {
+					domain = ""
+				}
+			}
+			return fromMailbox(prov.ImailGenerate(domain))
+		},
+		GetEmails: func(email, token string) ([]Email, error) {
+			if token == "" {
+				return nil, fmt.Errorf("internal error: token missing for imail-us-cc channel")
+			}
+			return normEmailsResult(prov.ImailGetEmails(token, email))
+		},
+	})
+
+	registerChannel(ChannelSpec{
+		Channel: ChannelTempmailAi,
+		Name:    "TempMail.ai",
+		Website: "tempmail.ai",
+		Generate: func(opts *GenerateEmailOptions) (*EmailInfo, error) {
+			return fromMailbox(prov.TempmailAiGenerate())
+		},
+		GetEmails: func(email, token string) ([]Email, error) {
+			if token == "" {
+				return nil, fmt.Errorf("internal error: token missing for tempmail-ai channel")
+			}
+			return normEmailsResult(prov.TempmailAiGetEmails(token, email))
+		},
+	})
+
+	registerChannel(ChannelSpec{
+		Channel: ChannelTempmailNow,
+		Name:    "TempMail.now",
+		Website: "tempmail.now",
+		Generate: func(opts *GenerateEmailOptions) (*EmailInfo, error) {
+			return fromMailbox(prov.TempmailNowGenerate())
+		},
+		GetEmails: func(email, token string) ([]Email, error) {
+			if token == "" {
+				return nil, fmt.Errorf("internal error: token missing for tempmail-now channel")
+			}
+			return normEmailsResult(prov.TempmailNowGetEmails(token, email))
+		},
+	})
+
+	registerChannel(ChannelSpec{
+		Channel: ChannelStopmailing,
+		Name:    "StopMailing",
+		Website: "stopmailing.net",
+		Generate: func(opts *GenerateEmailOptions) (*EmailInfo, error) {
+			return fromMailbox(prov.StopmailingGenerate())
+		},
+		GetEmails: func(email, token string) ([]Email, error) {
+			return normEmailsResult(prov.StopmailingGetEmails(token, email))
+		},
+	})
+
+	registerChannel(ChannelSpec{
+		Channel: ChannelMeowmail,
+		Name:    "MeowMail",
+		Website: "meowmail.in",
+		Generate: func(opts *GenerateEmailOptions) (*EmailInfo, error) {
+			return fromMailbox(prov.MeowmailGenerate())
+		},
+		GetEmails: func(email, token string) ([]Email, error) {
+			return normEmailsResult(prov.MeowmailGetEmails(token, email))
+		},
+	})
+
+	registerChannel(ChannelSpec{
+		Channel: ChannelMohmal,
+		Name:    "Mohmal",
+		Website: "mohmal.com",
+		Generate: func(opts *GenerateEmailOptions) (*EmailInfo, error) {
+			return fromMailbox(prov.MohmalGenerate())
+		},
+		GetEmails: func(email, token string) ([]Email, error) {
+			if token == "" {
+				return nil, fmt.Errorf("internal error: token missing for mohmal channel")
+			}
+			return normEmailsResult(prov.MohmalGetEmails(token, email))
+		},
+	})
+
+	registerChannel(ChannelSpec{
+		Channel: ChannelAnonibox,
+		Name:    "Anonibox",
+		Website: "anonibox.com",
+		Generate: func(opts *GenerateEmailOptions) (*EmailInfo, error) {
+			return fromMailbox(prov.AnoniboxGenerate())
+		},
+		GetEmails: func(email, token string) ([]Email, error) {
+			if token == "" {
+				return nil, fmt.Errorf("internal error: token missing for anonibox channel")
+			}
+			return normEmailsResult(prov.AnoniboxGetEmails(token, email))
+		},
+	})
+
+	registerChannel(ChannelSpec{
+		Channel: ChannelTxenDe,
+		Name:    "Txen",
+		Website: "txen.de",
+		Generate: func(opts *GenerateEmailOptions) (*EmailInfo, error) {
+			return fromMailbox(prov.TxenGenerate())
+		},
+		GetEmails: func(email, token string) ([]Email, error) {
+			if token == "" {
+				return nil, fmt.Errorf("internal error: token missing for txen-de channel")
+			}
+			return normEmailsResult(prov.TxenGetEmails(token, email))
+		},
+	})
+
+	registerChannel(ChannelSpec{
+		Channel: ChannelBurnermailbox,
+		Name:    "BurnerMailbox",
+		Website: "burnermailbox.com",
+		Generate: func(opts *GenerateEmailOptions) (*EmailInfo, error) {
+			return fromMailbox(prov.BurnermailboxGenerate())
+		},
+		GetEmails: func(email, token string) ([]Email, error) {
+			if token == "" {
+				return nil, fmt.Errorf("internal error: token missing for burnermailbox channel")
+			}
+			return normEmailsResult(prov.BurnermailboxGetEmails(token, email))
+		},
+	})
+
 }

@@ -103,6 +103,18 @@ export const CHANNEL_DOMAINS_PLUS: Partial<Record<Channel, string[]>> = {
   "temp-tf": [],
   "anotherkevin-com": ["anotherkevin.com"],
   "alviongroup-cloud": ["alviongroup.cloud"],
+  "yelmail": ["sent.bd"],
+  "agent-temp-mail": ["agent-temp-mail.com"],
+  "zoromail": ["zoromail.com"],
+  "imail-us-cc": ["imail.us.cc", "rerouter.online", "agpm.eu.cc", "indev.eu.cc"],
+  "tempmail-ai": ["tempmail.ai"],
+  "tempmail-now": ["tempmail.now", "xabren.sbs"],
+  "stopmailing": ["stopmailing.net"],
+  "meowmail": ["meowmail.in"],
+  "mohmal": ["emailnox.live", "haloforge.info"],
+  "anonibox": ["bukvar.cc", "trola.cc"],
+  "txen-de": ["wsym.de", "xrap.de", "skyrt.de", "niede.de"],
+  "burnermailbox": ["temeilo.com"],
 };
 
 /* 合并所有已知域名映射 */
@@ -119,6 +131,7 @@ export const DYNAMIC_DOMAIN_CHANNELS: Channel[] = [
   "freecustom", "mail-sunls", "anonymmail", "fake-legal", "maildrop",
   "mail-cx", "moakt", "tempmail-lol", "temp-mail-org",
   "plainlykit", "mailboxtemp", "nextmail", "tempmails-cc",
+  "tempmail-ai", "tempmail-now", "mohmal",
 ];
 
 /**

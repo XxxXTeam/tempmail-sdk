@@ -216,11 +216,11 @@ static size_t header_callback(char *buffer, size_t size, size_t nitems,
 }
 
 /* skip_cert_verify_force: 非 0 时强制跳过 TLS 校验（与全局 insecure 为或关系）
- */
+ * follow_redirect: 是否自动跟随 3xx 重定向 */
 static tm_http_response_t *
 tm_http_perform(tm_http_method_t method, const char *url, const char **headers,
                 const char *body, int timeout_secs, int skip_cert_verify_force,
-                int force_ipv4) {
+                int force_ipv4, int follow_redirect) {
   tm_http_response_t *resp =
       (tm_http_response_t *)calloc(1, sizeof(tm_http_response_t));
   if (!resp)
@@ -243,7 +243,7 @@ tm_http_perform(tm_http_method_t method, const char *url, const char **headers,
           ? timeout_secs
           : (g_config.timeout_secs > 0 ? g_config.timeout_secs : 15);
   curl_easy_setopt(curl, CURLOPT_TIMEOUT, (long)effective_timeout);
-  curl_easy_setopt(curl, CURLOPT_FOLLOWLOCATION, 1L);
+  curl_easy_setopt(curl, CURLOPT_FOLLOWLOCATION, follow_redirect ? 1L : 0L);
   /* 复用共享的 DNS 缓存与 TLS 会话，减少重复解析与握手 */
   if (g_curl_share) {
     curl_easy_setopt(curl, CURLOPT_SHARE, g_curl_share);
@@ -316,7 +316,7 @@ tm_http_perform(tm_http_method_t method, const char *url, const char **headers,
 tm_http_response_t *tm_http_request(tm_http_method_t method, const char *url,
                                     const char **headers, const char *body,
                                     int timeout_secs) {
-  return tm_http_perform(method, url, headers, body, timeout_secs, 0, 0);
+  return tm_http_perform(method, url, headers, body, timeout_secs, 0, 0, 1);
 }
 
 tm_http_response_t *tm_http_request_skip_cert_verify(tm_http_method_t method,
@@ -324,13 +324,21 @@ tm_http_response_t *tm_http_request_skip_cert_verify(tm_http_method_t method,
                                                      const char **headers,
                                                      const char *body,
                                                      int timeout_secs) {
-  return tm_http_perform(method, url, headers, body, timeout_secs, 1, 0);
+  return tm_http_perform(method, url, headers, body, timeout_secs, 1, 0, 1);
 }
 
 tm_http_response_t *tm_http_request_ipv4(tm_http_method_t method,
                                          const char *url, const char **headers,
                                          const char *body, int timeout_secs) {
-  return tm_http_perform(method, url, headers, body, timeout_secs, 0, 1);
+  return tm_http_perform(method, url, headers, body, timeout_secs, 0, 1, 1);
+}
+
+tm_http_response_t *tm_http_request_no_redirect(tm_http_method_t method,
+                                                const char *url,
+                                                const char **headers,
+                                                const char *body,
+                                                int timeout_secs) {
+  return tm_http_perform(method, url, headers, body, timeout_secs, 0, 0, 0);
 }
 
 void tm_http_response_free(tm_http_response_t *resp) {

@@ -59,6 +59,14 @@ tm_http_response_t *tm_http_request_ipv4(tm_http_method_t method,
                                          const char *url, const char **headers,
                                          const char *body, int timeout_secs);
 
+/* 与 tm_http_request 相同，但不跟随重定向（mohmal 创建会话需读取 302 的
+ * Set-Cookie） */
+tm_http_response_t *tm_http_request_no_redirect(tm_http_method_t method,
+                                                const char *url,
+                                                const char **headers,
+                                                const char *body,
+                                                int timeout_secs);
+
 /* 释放 HTTP 响应 */
 void tm_http_response_free(tm_http_response_t *resp);
 
@@ -959,6 +967,66 @@ tm_email_info_t *tm_provider_tempmails_cc_generate_domain(const char *domain);
 /* temp-tf（https://temp.tf，无需密钥，地址即邮箱） */
 tm_email_info_t *tm_provider_temp_tf_generate(void);
 tm_email_t *tm_provider_temp_tf_get_emails(const char *email, int *count);
+
+/* yelmail（https://yelmail.com，令牌内部存 "<id>|<token>"） */
+tm_email_info_t *tm_provider_yelmail_generate(void);
+tm_email_t *tm_provider_yelmail_get_emails(const char *email,
+                                           const char *token, int *count);
+
+/* agent-temp-mail（https://agent-temp-mail.com，Ed25519 私钥即读取令牌） */
+tm_email_info_t *tm_provider_agent_temp_mail_generate(void);
+tm_email_t *tm_provider_agent_temp_mail_get_emails(const char *email,
+                                                   const char *token,
+                                                   int *count);
+
+/* zoromail（https://zoromail.com，api.php op 协议 + Bearer 令牌） */
+tm_email_info_t *tm_provider_zoromail_generate(void);
+tm_email_t *tm_provider_zoromail_get_emails(const char *email,
+                                            const char *token, int *count);
+
+/* imail-us-cc（https://imail.us.cc，full=1 列表已含正文） */
+tm_email_info_t *tm_provider_imail_us_cc_generate(const char *domain);
+tm_email_t *tm_provider_imail_us_cc_get_emails(const char *email,
+                                               const char *token, int *count);
+
+/* tempmail-ai（https://www.tempmail.ai，accounts/token/messages） */
+tm_email_info_t *tm_provider_tempmail_ai_generate(void);
+tm_email_t *tm_provider_tempmail_ai_get_emails(const char *email,
+                                               const char *token, int *count);
+
+/* tempmail-now（https://tempmail.now，Cookie 会话） */
+tm_email_info_t *tm_provider_tempmail_now_generate(void);
+tm_email_t *tm_provider_tempmail_now_get_emails(const char *email,
+                                                const char *token, int *count);
+
+/* stopmailing（https://stopmailing.net，响应含裸控制字符需净化） */
+tm_email_info_t *tm_provider_stopmailing_generate(void);
+tm_email_t *tm_provider_stopmailing_get_emails(const char *email,
+                                               const char *token, int *count);
+
+/* meowmail（https://meowmail.in，地址即读取凭据） */
+tm_email_info_t *tm_provider_meowmail_generate(void);
+tm_email_t *tm_provider_meowmail_get_emails(const char *email,
+                                            const char *token, int *count);
+
+/* mohmal（https://www.mohmal.com，connect.sid Cookie 会话） */
+tm_email_info_t *tm_provider_mohmal_generate(void);
+tm_email_t *tm_provider_mohmal_get_emails(const char *email, const char *token,
+                                          int *count);
+
+/* anonibox（https://anonibox.com，Bearer token，地址进路径需 URL 编码） */
+tm_email_info_t *tm_provider_anonibox_generate(void);
+tm_email_t *tm_provider_anonibox_get_emails(const char *email,
+                                            const char *token, int *count);
+
+/* livewire2 引擎：txen-de 与 burnermailbox 共用，两渠道薄封装 */
+tm_email_info_t *tm_provider_txen_de_generate(void);
+tm_email_t *tm_provider_txen_de_get_emails(const char *email,
+                                           const char *token, int *count);
+tm_email_info_t *tm_provider_burnermailbox_generate(void);
+tm_email_t *tm_provider_burnermailbox_get_emails(const char *email,
+                                                 const char *token,
+                                                 int *count);
 
 /* ========== 指定域名变体（跳过随机选域，复用各 provider 建账号/取 token） ========== */
 tm_email_info_t *tm_provider_mail_tm_generate_domain(const char *domain);

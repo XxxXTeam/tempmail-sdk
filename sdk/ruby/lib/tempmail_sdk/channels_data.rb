@@ -4,7 +4,7 @@
 # 每项为 [slug, name, website]，注册表按此顺序枚举，顺序为硬约束。
 #
 module TempmailSdk
-  # 316 个渠道的有序元数据
+  # 328 个渠道的有序元数据
   CHANNEL_DATA = [
     ["tempmail", "TempMail", "tempmail.ing"],
     ["tempmail-cn", "TempMail CN", "tempmail.cn"],
@@ -322,5 +322,17 @@ module TempmailSdk
     ["temp-tf", "temp.tf", "temp.tf"],
     ["anotherkevin-com", "anotherkevin.com", "tempmails.cc"],
     ["alviongroup-cloud", "alviongroup.cloud", "tempmails.cc"],
+    ["yelmail", "YelMail", "yelmail.com"],
+    ["agent-temp-mail", "Agent Temp Mail", "agent-temp-mail.com"],
+    ["zoromail", "ZoroMail", "zoromail.com"],
+    ["imail-us-cc", "imail.us.cc", "imail.us.cc"],
+    ["tempmail-ai", "TempMail.ai", "tempmail.ai"],
+    ["tempmail-now", "TempMail.now", "tempmail.now"],
+    ["stopmailing", "StopMailing", "stopmailing.net"],
+    ["meowmail", "MeowMail", "meowmail.in"],
+    ["mohmal", "Mohmal", "mohmal.com"],
+    ["anonibox", "Anonibox", "anonibox.com"],
+    ["txen-de", "Txen", "txen.de"],
+    ["burnermailbox", "BurnerMailbox", "burnermailbox.com"],
   ].freeze
 end

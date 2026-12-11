@@ -612,4 +612,28 @@ public final class Channels {
     public static final String AnotherkevinCom = "anotherkevin-com";
     /** alviongroup.cloud */
     public static final String AlviongroupCloud = "alviongroup-cloud";
+    /** YelMail */
+    public static final String Yelmail = "yelmail";
+    /** Agent Temp Mail */
+    public static final String AgentTempMail = "agent-temp-mail";
+    /** ZoroMail */
+    public static final String Zoromail = "zoromail";
+    /** imail.us.cc */
+    public static final String ImailUsCc = "imail-us-cc";
+    /** TempMail.ai */
+    public static final String TempmailAi = "tempmail-ai";
+    /** TempMail.now */
+    public static final String TempmailNow = "tempmail-now";
+    /** StopMailing */
+    public static final String Stopmailing = "stopmailing";
+    /** MeowMail */
+    public static final String Meowmail = "meowmail";
+    /** Mohmal */
+    public static final String Mohmal = "mohmal";
+    /** Anonibox */
+    public static final String Anonibox = "anonibox";
+    /** Txen.de */
+    public static final String TxenDe = "txen-de";
+    /** BurnerMailbox */
+    public static final String Burnermailbox = "burnermailbox";
 }

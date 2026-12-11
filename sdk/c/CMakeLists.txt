@@ -237,6 +237,17 @@ add_library(tempmail_sdk STATIC
     src/providers/tempmails_cc.c
     src/providers/geniusgsm.c
     src/providers/temp_tf.c
+    src/providers/yelmail.c
+    src/providers/agent_temp_mail.c
+    src/providers/zoromail.c
+    src/providers/imail_us_cc.c
+    src/providers/tempmail_ai.c
+    src/providers/tempmail_now.c
+    src/providers/stopmailing.c
+    src/providers/meowmail.c
+    src/providers/mohmal.c
+    src/providers/anonibox.c
+    src/providers/livewire2.c
     vendor/cJSON.c
 )
 

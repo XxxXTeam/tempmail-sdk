@@ -225,6 +225,18 @@ import * as tempMailGg from "./providers/temp-mail-gg";
 import * as tmpkit from "./providers/tmpkit";
 import * as internxt from "./providers/internxt";
 import * as generatorEmail from "./providers/generator-email";
+import * as yelmail from "./providers/yelmail";
+import * as agentTempMail from "./providers/agent-temp-mail";
+import * as zoromail from "./providers/zoromail";
+import * as imailUsCc from "./providers/imail-us-cc";
+import * as tempmailAi from "./providers/tempmail-ai";
+import * as tempmailNow from "./providers/tempmail-now";
+import * as stopmailing from "./providers/stopmailing";
+import * as meowmail from "./providers/meowmail";
+import * as mohmal from "./providers/mohmal";
+import * as anonibox from "./providers/anonibox";
+import * as txenDe from "./providers/txen-de";
+import * as burnermailbox from "./providers/burnermailbox";
 import {
   sharklasers,
   sharklasersCom,
@@ -4397,5 +4409,159 @@ import { registerChannel } from "./registry";
     },
     getEmails: (email: string, token?: string): Promise<Email[]> => {
         return tempmailsCc.getEmails(email);
+    },
+  });
+
+  registerChannel({
+    channel: "yelmail",
+    name: "YelMail",
+    website: "yelmail.com",
+    generate: (options: GenerateEmailOptions): Promise<InternalEmailInfo> => {
+        return yelmail.generateEmail();
+    },
+    getEmails: (email: string, token?: string): Promise<Email[]> => {
+        if (!token) throw new Error("internal error: token missing for yelmail");
+        return yelmail.getEmails(email, token);
+    },
+  });
+
+  registerChannel({
+    channel: "agent-temp-mail",
+    name: "Agent Temp Mail",
+    website: "agent-temp-mail.com",
+    generate: (options: GenerateEmailOptions): Promise<InternalEmailInfo> => {
+        return agentTempMail.generateEmail();
+    },
+    getEmails: (email: string, token?: string): Promise<Email[]> => {
+        if (!token) throw new Error("internal error: token missing for agent-temp-mail");
+        return agentTempMail.getEmails(email, token);
+    },
+  });
+
+  registerChannel({
+    channel: "zoromail",
+    name: "ZoroMail",
+    website: "zoromail.com",
+    generate: (options: GenerateEmailOptions): Promise<InternalEmailInfo> => {
+        return zoromail.generateEmail();
+    },
+    getEmails: (email: string, token?: string): Promise<Email[]> => {
+        if (!token) throw new Error("internal error: token missing for zoromail");
+        return zoromail.getEmails(email, token);
+    },
+  });
+
+  registerChannel({
+    channel: "imail-us-cc",
+    name: "imail.us.cc",
+    website: "imail.us.cc",
+    generate: (options: GenerateEmailOptions): Promise<InternalEmailInfo> => {
+        return imailUsCc.generateEmail(options.domain ?? null);
+    },
+    getEmails: (email: string, token?: string): Promise<Email[]> => {
+        if (!token) throw new Error("internal error: token missing for imail-us-cc");
+        return imailUsCc.getEmails(email, token);
+    },
+  });
+
+  registerChannel({
+    channel: "tempmail-ai",
+    name: "TempMail.ai",
+    website: "tempmail.ai",
+    generate: (options: GenerateEmailOptions): Promise<InternalEmailInfo> => {
+        return tempmailAi.generateEmail();
+    },
+    getEmails: (email: string, token?: string): Promise<Email[]> => {
+        if (!token) throw new Error("internal error: token missing for tempmail-ai");
+        return tempmailAi.getEmails(email, token);
+    },
+  });
+
+  registerChannel({
+    channel: "tempmail-now",
+    name: "TempMail.now",
+    website: "tempmail.now",
+    generate: (options: GenerateEmailOptions): Promise<InternalEmailInfo> => {
+        return tempmailNow.generateEmail();
+    },
+    getEmails: (email: string, token?: string): Promise<Email[]> => {
+        if (!token) throw new Error("internal error: token missing for tempmail-now");
+        return tempmailNow.getEmails(email, token);
+    },
+  });
+
+  registerChannel({
+    channel: "stopmailing",
+    name: "StopMailing",
+    website: "stopmailing.net",
+    generate: (options: GenerateEmailOptions): Promise<InternalEmailInfo> => {
+        return stopmailing.generateEmail();
+    },
+    getEmails: (email: string, token?: string): Promise<Email[]> => {
+        return stopmailing.getEmails(email, token);
+    },
+  });
+
+  registerChannel({
+    channel: "meowmail",
+    name: "MeowMail",
+    website: "meowmail.in",
+    generate: (options: GenerateEmailOptions): Promise<InternalEmailInfo> => {
+        return meowmail.generateEmail();
+    },
+    getEmails: (email: string, token?: string): Promise<Email[]> => {
+        return meowmail.getEmails(email, token);
+    },
+  });
+
+  registerChannel({
+    channel: "mohmal",
+    name: "Mohmal",
+    website: "mohmal.com",
+    generate: (options: GenerateEmailOptions): Promise<InternalEmailInfo> => {
+        return mohmal.generateEmail();
+    },
+    getEmails: (email: string, token?: string): Promise<Email[]> => {
+        if (!token) throw new Error("internal error: token missing for mohmal");
+        return mohmal.getEmails(email, token);
+    },
+  });
+
+  registerChannel({
+    channel: "anonibox",
+    name: "Anonibox",
+    website: "anonibox.com",
+    generate: (options: GenerateEmailOptions): Promise<InternalEmailInfo> => {
+        return anonibox.generateEmail();
+    },
+    getEmails: (email: string, token?: string): Promise<Email[]> => {
+        if (!token) throw new Error("internal error: token missing for anonibox");
+        return anonibox.getEmails(email, token);
+    },
+  });
+
+  registerChannel({
+    channel: "txen-de",
+    name: "Txen.de",
+    website: "txen.de",
+    generate: (options: GenerateEmailOptions): Promise<InternalEmailInfo> => {
+        return txenDe.generateEmail();
+    },
+    getEmails: (email: string, token?: string): Promise<Email[]> => {
+        if (!token) throw new Error("internal error: token missing for txen-de");
+        return txenDe.getEmails(email, token);
+    },
+  });
+
+  registerChannel({
+    channel: "burnermailbox",
+    name: "BurnerMailbox",
+    website: "burnermailbox.com",
+    generate: (options: GenerateEmailOptions): Promise<InternalEmailInfo> => {
+        return burnermailbox.generateEmail();
+    },
+    getEmails: (email: string, token?: string): Promise<Email[]> => {
+        if (!token) throw new Error("internal error: token missing for burnermailbox");
+        return burnermailbox.getEmails(email, token);
     },
   });

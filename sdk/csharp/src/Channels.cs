@@ -679,4 +679,28 @@ public static class Channels
     public const string AnotherkevinCom = "anotherkevin-com";
     /// <summary>alviongroup.cloud</summary>
     public const string AlviongroupCloud = "alviongroup-cloud";
+    /// <summary>YelMail</summary>
+    public const string Yelmail = "yelmail";
+    /// <summary>Agent Temp Mail</summary>
+    public const string AgentTempMail = "agent-temp-mail";
+    /// <summary>ZoroMail</summary>
+    public const string Zoromail = "zoromail";
+    /// <summary>imail.us.cc</summary>
+    public const string ImailUsCc = "imail-us-cc";
+    /// <summary>TempMail.ai</summary>
+    public const string TempmailAi = "tempmail-ai";
+    /// <summary>TempMail.now</summary>
+    public const string TempmailNow = "tempmail-now";
+    /// <summary>StopMailing</summary>
+    public const string Stopmailing = "stopmailing";
+    /// <summary>MeowMail</summary>
+    public const string Meowmail = "meowmail";
+    /// <summary>Mohmal</summary>
+    public const string Mohmal = "mohmal";
+    /// <summary>Anonibox</summary>
+    public const string Anonibox = "anonibox";
+    /// <summary>Txen（txen.de）</summary>
+    public const string TxenDe = "txen-de";
+    /// <summary>BurnerMailbox</summary>
+    public const string BurnerMailbox = "burnermailbox";
 }

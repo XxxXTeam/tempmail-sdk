@@ -3,7 +3,7 @@
 [![npm version](https://badge.fury.io/js/tempmail-sdk.svg)](https://www.npmjs.com/package/tempmail-sdk)
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
 
-临时邮箱 SDK（TypeScript/Node.js），公开 **304** 个 `channel` 标识，按独立服务商合并为 **109** 个 provider。固定域名、裸域、镜像域名和同一 API 的多域名只算同一个独立服务商。所有渠道返回**统一标准化格式**。
+临时邮箱 SDK（TypeScript/Node.js），公开 **328** 个 `channel` 标识，按独立服务商合并为 **112** 个 provider。固定域名、裸域、镜像域名和同一 API 的多域名只算同一个独立服务商。所有渠道返回**统一标准化格式**。
 
 ## 安装
 
@@ -17,7 +17,7 @@ npm install @XxxXTeam/tempmail-sdk --registry=https://npm.pkg.github.com
 
 ## 支持的渠道
 
-共 **304** 个公开 `channel` 标识，顺序与 `listChannels()` 一致（与 `src/index.ts` 中 `allChannels` 相同），并与 Go / Rust / Python / C 的公共列表对齐。按独立服务商合并为 **109** 个 provider；同一服务商的固定域名、裸域、镜像域名和同 API 多域名不重复计数。随机生成邮箱时会在本端独立打乱尝试顺序，不需要与其他 SDK 的随机顺序一致。
+共 **328** 个公开 `channel` 标识，顺序与 `listChannels()` 一致（与 `src/index.ts` 中 `allChannels` 相同），并与 Go / Rust / Python / C 的公共列表对齐。按独立服务商合并为 **112** 个 provider；同一服务商的固定域名、裸域、镜像域名和同 API 多域名不重复计数。随机生成邮箱时会在本端独立打乱尝试顺序，不需要与其他 SDK 的随机顺序一致。
 
 | 渠道 | 服务商 | 需要 Token | 说明 |
 |------|--------|:----------:|------|

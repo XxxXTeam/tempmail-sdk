@@ -8,7 +8,7 @@ namespace ChanhanzhanX\TempMail;
  * 渠道元数据（有序，硬约束）
  *
  * 由 .channel_meta.json 生成，顺序与 .baseline_channels.txt 逐行一致。
- * 每项为 [渠道标识, 显示名称, 网站]。Registry 依此顺序注册全部 316 个渠道。
+ * 每项为 [渠道标识, 显示名称, 网站]。Registry 依此顺序注册全部 328 个渠道。
  */
 final class ChannelData
 {
@@ -330,5 +330,17 @@ final class ChannelData
         ["temp-tf", "temp.tf", "temp.tf"],
         ["anotherkevin-com", "anotherkevin.com", "tempmails.cc"],
         ["alviongroup-cloud", "alviongroup.cloud", "tempmails.cc"],
+        ["yelmail", "YelMail", "yelmail.com"],
+        ["agent-temp-mail", "Agent Temp Mail", "agent-temp-mail.com"],
+        ["zoromail", "ZoroMail", "zoromail.com"],
+        ["imail-us-cc", "imail.us.cc", "imail.us.cc"],
+        ["tempmail-ai", "TempMail.ai", "tempmail.ai"],
+        ["tempmail-now", "TempMail.now", "tempmail.now"],
+        ["stopmailing", "StopMailing", "stopmailing.net"],
+        ["meowmail", "MeowMail", "meowmail.in"],
+        ["mohmal", "Mohmal", "mohmal.com"],
+        ["anonibox", "Anonibox", "anonibox.com"],
+        ["txen-de", "Txen", "txen.de"],
+        ["burnermailbox", "BurnerMailbox", "burnermailbox.com"],
     ];
 }

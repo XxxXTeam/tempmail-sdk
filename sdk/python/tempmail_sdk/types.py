@@ -323,6 +323,15 @@ Channel = Literal[
     "temp-tf",
     "anotherkevin-com",
     "alviongroup-cloud",
+    "yelmail",
+    "agent-temp-mail",
+    "zoromail",
+    "imail-us-cc",
+    "tempmail-ai",
+    "tempmail-now",
+    "anonibox",
+    "txen-de",
+    "burnermailbox",
 ]
 
 

@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 #
-# 渠道标识常量模块（316 个），常量值即渠道 slug。
+# 渠道标识常量模块（328 个），常量值即渠道 slug。
 # 由 .channel_meta.json 生成，供用户以常量方式引用渠道，避免手写字符串出错。
 #
 module TempmailSdk
@@ -322,5 +322,17 @@ module TempmailSdk
     TEMP_TF = "temp-tf"
     ANOTHERKEVIN_COM = "anotherkevin-com"
     ALVIONGROUP_CLOUD = "alviongroup-cloud"
+    YELMAIL = "yelmail"
+    AGENT_TEMP_MAIL = "agent-temp-mail"
+    ZOROMAIL = "zoromail"
+    IMAIL_US_CC = "imail-us-cc"
+    TEMPMAIL_AI = "tempmail-ai"
+    TEMPMAIL_NOW = "tempmail-now"
+    STOPMAILING = "stopmailing"
+    MEOWMAIL = "meowmail"
+    MOHMAL = "mohmal"
+    ANONIBOX = "anonibox"
+    TXEN_DE = "txen-de"
+    BURNERMAILBOX = "burnermailbox"
   end
 end

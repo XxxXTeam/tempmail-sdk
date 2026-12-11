@@ -325,6 +325,18 @@ const (
 	ChannelTempTF                  Channel = "temp-tf"                  // temp.tf 独立服务
 	ChannelAnotherkevinCom         Channel = "anotherkevin-com"         // tempmails.cc 服务方域名 anotherkevin.com
 	ChannelAlviongroupCloud        Channel = "alviongroup-cloud"        // tempmails.cc 服务方域名 alviongroup.cloud
+	ChannelYelmail                 Channel = "yelmail"                  // yelmail.com 独立服务
+	ChannelAgentTempMail           Channel = "agent-temp-mail"          // agent-temp-mail.com 独立服务
+	ChannelZoromail                Channel = "zoromail"                 // zoromail.com 独立服务
+	ChannelImailUsCc               Channel = "imail-us-cc"              // imail.us.cc 独立服务
+	ChannelTempmailAi              Channel = "tempmail-ai"              // tempmail.ai 独立服务
+	ChannelTempmailNow             Channel = "tempmail-now"             // tempmail.now 独立服务
+	ChannelStopmailing             Channel = "stopmailing"              // stopmailing.net 独立服务
+	ChannelMeowmail                Channel = "meowmail"                 // meowmail.in 独立服务
+	ChannelMohmal                  Channel = "mohmal"                   // mohmal.com 独立服务
+	ChannelAnonibox                Channel = "anonibox"                 // anonibox.com 独立服务
+	ChannelTxenDe                  Channel = "txen-de"                  // txen.de 独立服务
+	ChannelBurnermailbox           Channel = "burnermailbox"            // burnermailbox.com 独立服务
 )
 
 /*

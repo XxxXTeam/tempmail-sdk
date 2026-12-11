@@ -110,6 +110,18 @@ var channelDomains = map[Channel][]string{
 	ChannelTempTF:           {},
 	ChannelAnotherkevinCom:  {"anotherkevin.com"},
 	ChannelAlviongroupCloud: {"alviongroup.cloud"},
+	ChannelYelmail:          {"sent.bd"},
+	ChannelAgentTempMail:    {"agent-temp-mail.com"},
+	ChannelZoromail:         {"zoromail.com"},
+	ChannelImailUsCc:        {"imail.us.cc", "rerouter.online", "agpm.eu.cc", "indev.eu.cc"},
+	ChannelTempmailAi:       {"tempmail.ai"},
+	ChannelTempmailNow:      {"tempmail.now", "xabren.sbs"},
+	ChannelStopmailing:      {"stopmailing.net"},
+	ChannelMeowmail:         {"meowmail.in"},
+	ChannelMohmal:           {"emailnox.live", "haloforge.info"},
+	ChannelAnonibox:         {"bukvar.cc", "trola.cc"},
+	ChannelTxenDe:           {"wsym.de", "xrap.de", "skyrt.de", "niede.de"},
+	ChannelBurnermailbox:    {"temeilo.com"},
 }
 
 // dynamicDomainChannels 是域名通过 API 动态获取的渠道
@@ -145,6 +157,13 @@ var dynamicDomainChannels = map[Channel]bool{
 	ChannelMailboxTemp:   true,
 	ChannelNextmail:      true,
 	ChannelTempmailsCc:   true,
+	ChannelYelmail:       true,
+	ChannelAgentTempMail: true,
+	ChannelZoromail:      true,
+	ChannelImailUsCc:     true,
+	ChannelMohmal:        true,
+	ChannelTempmailAi:    true,
+	ChannelTempmailNow:   true,
 }
 
 // filterChannelsByDomain 根据目标域名过滤渠道列表

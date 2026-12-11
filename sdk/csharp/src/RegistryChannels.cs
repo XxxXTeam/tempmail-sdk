@@ -4,7 +4,7 @@ using XxxXTeam.TempMail.Providers;
 namespace XxxXTeam.TempMail;
 
 /// <summary>
-/// 全部 316 个渠道的注册入口（严格按 baseline 顺序）。
+/// 全部 325 个渠道的注册入口（严格按 baseline 顺序）。
 /// 使用 ModuleInitializer 在程序集加载时自动填充注册表，
 /// ListChannels() 输出顺序与 .baseline_channels.txt 逐行一致。
 /// generate/getEmails 委托绑定到对应 Provider（纯 JSON API 渠道为真实现，复杂渠道为占位桩）。
@@ -2545,6 +2545,143 @@ internal static class RegistryChannels
             Website = "tempmails.cc",
             Generate = o => TempmailsCc.GenerateAtDomain("alviongroup-cloud", "alviongroup.cloud"),
             GetEmails = (e, t) => TempmailsCc.GetEmails(e),
+        });
+        Registry.Register(new ChannelSpec
+        {
+            Channel = "yelmail",
+            Name = "YelMail",
+            Website = "yelmail.com",
+            Generate = o => Yelmail.Generate("yelmail"),
+            GetEmails = (e, t) =>
+            {
+                if (string.IsNullOrEmpty(t)) throw new Exception("internal error: token missing for yelmail");
+                return Yelmail.GetEmails(e, t);
+            },
+        });
+        Registry.Register(new ChannelSpec
+        {
+            Channel = "agent-temp-mail",
+            Name = "Agent Temp Mail",
+            Website = "agent-temp-mail.com",
+            Generate = o => AgentTempMail.Generate("agent-temp-mail"),
+            GetEmails = (e, t) =>
+            {
+                if (string.IsNullOrEmpty(t)) throw new Exception("internal error: token missing for agent-temp-mail");
+                return AgentTempMail.GetEmails(e, t);
+            },
+        });
+        Registry.Register(new ChannelSpec
+        {
+            Channel = "zoromail",
+            Name = "ZoroMail",
+            Website = "zoromail.com",
+            Generate = o => ZoroMail.Generate("zoromail"),
+            GetEmails = (e, t) =>
+            {
+                if (string.IsNullOrEmpty(t)) throw new Exception("internal error: token missing for zoromail");
+                return ZoroMail.GetEmails(e, t);
+            },
+        });
+        Registry.Register(new ChannelSpec
+        {
+            Channel = "imail-us-cc",
+            Name = "imail.us.cc",
+            Website = "imail.us.cc",
+            Generate = o => ImailUsCc.Generate(
+                ImailUsCc.IsDomainSupported(o.Domain) ? o.Domain : null, "imail-us-cc"),
+            GetEmails = (e, t) =>
+            {
+                if (string.IsNullOrEmpty(t)) throw new Exception("internal error: token missing for imail-us-cc");
+                return ImailUsCc.GetEmails(e, t);
+            },
+        });
+        Registry.Register(new ChannelSpec
+        {
+            Channel = "tempmail-ai",
+            Name = "TempMail.ai",
+            Website = "tempmail.ai",
+            Generate = o => TempmailAi.Generate("tempmail-ai"),
+            GetEmails = (e, t) =>
+            {
+                if (string.IsNullOrEmpty(t)) throw new Exception("internal error: token missing for tempmail-ai");
+                return TempmailAi.GetEmails(e, t);
+            },
+        });
+        Registry.Register(new ChannelSpec
+        {
+            Channel = "tempmail-now",
+            Name = "TempMail.now",
+            Website = "tempmail.now",
+            Generate = o => TempmailNow.Generate("tempmail-now"),
+            GetEmails = (e, t) =>
+            {
+                if (string.IsNullOrEmpty(t)) throw new Exception("internal error: token missing for tempmail-now");
+                return TempmailNow.GetEmails(e, t);
+            },
+        });
+        Registry.Register(new ChannelSpec
+        {
+            Channel = "stopmailing",
+            Name = "StopMailing",
+            Website = "stopmailing.net",
+            Generate = o => Stopmailing.Generate("stopmailing"),
+            GetEmails = (e, t) => Stopmailing.GetEmails(e, t),
+        });
+        Registry.Register(new ChannelSpec
+        {
+            Channel = "meowmail",
+            Name = "MeowMail",
+            Website = "meowmail.in",
+            Generate = o => Meowmail.Generate("meowmail"),
+            GetEmails = (e, t) => Meowmail.GetEmails(e, t),
+        });
+        Registry.Register(new ChannelSpec
+        {
+            Channel = "mohmal",
+            Name = "Mohmal",
+            Website = "mohmal.com",
+            Generate = o => Mohmal.Generate("mohmal"),
+            GetEmails = (e, t) =>
+            {
+                if (string.IsNullOrEmpty(t)) throw new Exception("internal error: token missing for mohmal");
+                return Mohmal.GetEmails(e, t);
+            },
+        });
+        Registry.Register(new ChannelSpec
+        {
+            Channel = "anonibox",
+            Name = "Anonibox",
+            Website = "anonibox.com",
+            Generate = o => Anonibox.Generate("anonibox"),
+            GetEmails = (e, t) =>
+            {
+                if (string.IsNullOrEmpty(t)) throw new Exception("internal error: token missing for anonibox");
+                return Anonibox.GetEmails(e, t);
+            },
+        });
+        Registry.Register(new ChannelSpec
+        {
+            Channel = "txen-de",
+            Name = "Txen",
+            Website = "txen.de",
+            Generate = o => Livewire2.TxenGenerate("txen-de"),
+            GetEmails = (e, t) =>
+            {
+                if (string.IsNullOrEmpty(t)) throw new Exception("internal error: token missing for txen-de");
+                return Livewire2.TxenGetEmails(e, t);
+            },
+        });
+        Registry.Register(new ChannelSpec
+        {
+            Channel = "burnermailbox",
+            Name = "BurnerMailbox",
+            Website = "burnermailbox.com",
+            Generate = o => Livewire2.BurnerGenerate("burnermailbox"),
+            GetEmails = (e, t) =>
+            {
+                if (string.IsNullOrEmpty(t)) throw new Exception("internal error: token missing for burnermailbox");
+                return Livewire2.BurnerGetEmails(e, t);
+            },
         });
     }
 }

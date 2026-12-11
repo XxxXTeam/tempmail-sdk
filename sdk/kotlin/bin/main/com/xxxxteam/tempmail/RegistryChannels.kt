@@ -3,7 +3,7 @@ package com.xxxxteam.tempmail
 import com.xxxxteam.tempmail.providers.*
 
 /**
- * 全部 316 个渠道的注册入口（严格按 .baseline_channels.txt 顺序）。
+ * 全部 328 个渠道的注册入口（严格按 .baseline_channels.txt 顺序）。
  *
  * 由 [Registry] 首次访问时调用 [init] 完成注册，`TempMail.listChannels()`
  * 输出顺序与基线逐行一致。参数化渠道使用 (channel, domain) 或 (channel, baseUrl) 构造。
@@ -341,5 +341,18 @@ object RegistryChannels {
             override suspend fun generate(): EmailInfo = TempmailsCc("alviongroup-cloud").generateAtDomain("alviongroup.cloud")
             override suspend fun getEmails(info: EmailInfo): List<Email> = TempmailsCc("alviongroup-cloud").getEmails(info)
         })
+        // 尾部新增渠道（与 .baseline_channels.txt 尾部顺序一致）
+        Registry.register(ChannelSpec("yelmail", "YelMail", "yelmail.com"), Yelmail("yelmail"))
+        Registry.register(ChannelSpec("agent-temp-mail", "Agent Temp Mail", "agent-temp-mail.com"), AgentTempMail("agent-temp-mail"))
+        Registry.register(ChannelSpec("zoromail", "ZoroMail", "zoromail.com"), Zoromail("zoromail"))
+        Registry.register(ChannelSpec("imail-us-cc", "imail.us.cc", "imail.us.cc"), ImailUsCc("imail-us-cc"))
+        Registry.register(ChannelSpec("tempmail-ai", "TempMail.ai", "tempmail.ai"), TempmailAi("tempmail-ai"))
+        Registry.register(ChannelSpec("tempmail-now", "TempMail.now", "tempmail.now"), TempmailNow("tempmail-now"))
+        Registry.register(ChannelSpec("stopmailing", "StopMailing", "stopmailing.net"), Stopmailing("stopmailing"))
+        Registry.register(ChannelSpec("meowmail", "MeowMail", "meowmail.in"), Meowmail("meowmail"))
+        Registry.register(ChannelSpec("mohmal", "Mohmal", "mohmal.com"), Mohmal("mohmal"))
+        Registry.register(ChannelSpec("anonibox", "Anonibox", "anonibox.com"), Anonibox("anonibox"))
+        Registry.register(ChannelSpec("txen-de", "Txen.de", "txen.de"), TxenDe("txen-de"))
+        Registry.register(ChannelSpec("burnermailbox", "BurnerMailbox", "burnermailbox.com"), Burnermailbox("burnermailbox"))
     }
 }
