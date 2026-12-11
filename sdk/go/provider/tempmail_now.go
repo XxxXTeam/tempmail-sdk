@@ -22,12 +22,12 @@ type tempmailNowCreate struct {
 }
 
 type tempmailNowEmail struct {
-	ID          int64       `json:"id"`
-	FromAddress string      `json:"from_address"`
-	Subject     string      `json:"subject"`
-	Body        string      `json:"body"`
-	ReceivedAt  string      `json:"received_at"`
-	Attachments []any       `json:"attachments"`
+	ID          int64  `json:"id"`
+	FromAddress string `json:"from_address"`
+	Subject     string `json:"subject"`
+	Body        string `json:"body"`
+	ReceivedAt  string `json:"received_at"`
+	Attachments []any  `json:"attachments"`
 }
 
 type tempmailNowInbox struct {

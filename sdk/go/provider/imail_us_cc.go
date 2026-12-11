@@ -25,13 +25,13 @@ type imailCreateResponse struct {
 }
 
 type imailMessageItem struct {
-	ID        string `json:"id"`
-	From      string `json:"from"`
-	FromName  string `json:"from_name"`
-	Subject   string `json:"subject"`
-	Text      string `json:"text"`
-	HTML      string `json:"html"`
-	ReceivedAt string `json:"received_at"`
+	ID          string        `json:"id"`
+	From        string        `json:"from"`
+	FromName    string        `json:"from_name"`
+	Subject     string        `json:"subject"`
+	Text        string        `json:"text"`
+	HTML        string        `json:"html"`
+	ReceivedAt  string        `json:"received_at"`
 	Attachments []interface{} `json:"attachments"`
 }
 

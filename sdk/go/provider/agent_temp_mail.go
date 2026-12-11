@@ -17,7 +17,7 @@ import (
 const agentTempMailBase = "https://agent-temp-mail.com"
 
 type agentTempMailBootstrap struct {
-	Address        string `json:"address"`
+	Address         string `json:"address"`
 	PrivateKeyPkcs8 string `json:"private_key_pkcs8"`
 }
 
